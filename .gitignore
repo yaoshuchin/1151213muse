@@ -5,5 +5,9 @@ desktop.ini
 *.log
 *.tmp
 
-# Original raw workshop source documents (kept locally by default)
+# Original raw workshop source documents & folders (standardized assets live in assets/)
 04MuseAI教學講義/
+1151213Muse_AI_教師實戰指南/
+1151213Muse_AI_教師應用實戰/
+1151213muse-teaching.docx
+muse說明圖.jpeg

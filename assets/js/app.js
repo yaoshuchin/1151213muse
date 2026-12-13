@@ -15,6 +15,9 @@
   let state = {
     uiNodeId: 1,
     partnerKey: 'maomao',
+    tplId: 'tpl-workshop',
+    slideDeck: 'guide',
+    slideIndex: 0,
     promptType: 'all',
     promptCat: '全部',
     promptRatio: 'all',
@@ -78,6 +81,9 @@
     gateView.classList.add('hidden');
     appView.classList.remove('hidden');
 
+    const tw = data.taiwanLaunch;
+    const ta = data.teacherAgent;
+
     appView.innerHTML = `
       <header class="topbar">
         <div class="wrap topbar-in">
@@ -90,11 +96,13 @@
           </a>
           <nav class="nav-links" aria-label="主導覽">
             <a href="#overview">認識與改版</a>
+            <a href="#taiwan-launch">台灣方案</a>
             <a href="#interface">介面地圖</a>
             <a href="#partners">夥伴分眾</a>
-            <a href="#video-lab">63秒短片工坊</a>
-            <a href="#prompt-bank">100組提示詞</a>
-            <a href="#safety">安心守則</a>
+            <a href="#teacher-agent">教師實戰</a>
+            <a href="#video-lab">63秒短片</a>
+            <a href="#prompt-bank">100提示詞</a>
+            <a href="#safety">安全原則</a>
           </nav>
           <div class="toolbar-controls">
             <button type="button" class="icon-btn" id="btn-theme" title="切換明暗主題">🌙</button>
@@ -111,37 +119,37 @@
         <section class="hero">
           <div class="wrap hero-grid">
             <div>
-              <span class="eyebrow">暖陽手作研習誌 × 教學實戰整理</span>
+              <span class="eyebrow">暖陽手作研習誌 × 教師 Agent 實戰全攻略</span>
               <h1 class="hero-title">
-                把 <span class="hl">Muse.ai</span> 變成<br>你的備課與短片製作室
+                把 <span class="hl">Muse.ai</span> 變成<br>你的備課與自動執行助理
               </h1>
               <p class="hero-lead">
-                結合 <strong>museai.tw</strong> 的分眾學習架構與四位夥伴插畫素材，加上實務課程中的「介面 17 熱點圖解、63 秒 3D Q 版教學短片公式、100 組攝影運鏡提示詞與安全守則」，重新編排成老師、行政與學習者都能立即上手的一站式教學中心。
+                結合 <strong>museai.tw</strong> 分眾夥伴精神、<strong>Meta Muse AI 台灣登台服務與方案</strong>，以及 <strong>42 頁教師實戰簡報</strong>、介面 17 熱點圖解、63 秒教學短片生成器與 100 組攝影運鏡提示詞，一站完成學習與實作。
               </p>
               <div class="hero-actions">
-                <a href="#video-lab" class="btn-primary">🎬 開啟 63 秒短片生成器</a>
-                <a href="#prompt-bank" class="btn-secondary">✨ 瀏覽 100 組提示詞庫</a>
-                <a href="#interface" class="btn-secondary">🧭 互動探索介面地圖</a>
+                <a href="#teacher-agent" class="btn-primary">🧑‍🏫 教師實戰指令與 42 頁簡報</a>
+                <a href="#video-lab" class="btn-secondary">🎬 63 秒短片生成器</a>
+                <a href="#prompt-bank" class="btn-secondary">✨ 100 組提示詞庫</a>
               </div>
               <div class="hero-metrics">
-                <div class="metric-chip"><strong>17 點</strong><span>主介面與 9 大按鈕詳解</span></div>
-                <div class="metric-chip"><strong>63 秒</strong><span>6 段式教學短片標準公式</span></div>
+                <div class="metric-chip"><strong>17 點</strong><span>主介面與 9 按鈕詳解</span></div>
+                <div class="metric-chip"><strong>42 頁</strong><span>手繪＋實戰雙軌簡報</span></div>
+                <div class="metric-chip"><strong>63 秒</strong><span>6 段式教學短片公式</span></div>
                 <div class="metric-chip"><strong>100 組</strong><span>圖片＋影片實戰提示詞</span></div>
-                <div class="metric-chip"><strong>4 夥伴</strong><span>果凍・小宇・毛毛・阿橘導覽</span></div>
               </div>
             </div>
             <div class="hero-visual">
-              <span class="hero-visual-tag">素材源自 museai.tw 授權再編</span>
+              <span class="hero-visual-tag">素材源自 museai.tw 與研習課程</span>
               <img src="assets/img/partners-group.webp" alt="水藍色果凍、太空人小宇、奶油色毛毛與橘色狐狸阿橘四位夥伴合照">
               <div class="hero-caption">
-                <strong>學習總動員：從分眾入口升級為「做中學工作台」</strong><br>
-                保留四位玩偶夥伴陪伴感，將原本外部跳轉手冊重新整合為介面操作、提示詞公式與課堂短片製作流程。
+                <strong>從「單純問答」走向「自主執行」</strong><br>
+                整合四位玩偶夥伴導覽、台灣在地服務對照、教師備課／行政指令模板與雙軌投影片瀏覽器。
               </div>
             </div>
           </div>
         </section>
 
-        <!-- OVERVIEW & ANALYSIS -->
+        <!-- 01 OVERVIEW & ANALYSIS -->
         <section id="overview" class="sec">
           <div class="wrap">
             <div class="sec-head">
@@ -220,17 +228,17 @@
                       <tr>
                         <td><strong>資訊架構</strong></td>
                         <td>單頁版本入口導覽站，點擊 10 張卡片跳轉至各身分獨立分頁</td>
-                        <td><strong>一站式互動學習工作台</strong>：直接整併介面圖解、分眾提問公式、63 秒短片生成器與 100 組提示詞庫，免跳頁即學即用</td>
+                        <td><strong>一站式互動學習工作台</strong>：整併台灣登台指南、教師實戰指令、介面圖解、63 秒短片生成器與 100 組提示詞庫</td>
                       </tr>
                       <tr>
                         <td><strong>圖片應用</strong></td>
                         <td>四位玩偶夥伴與各身分頭像以 base64 內嵌於分眾卡片與角色互動區</td>
-                        <td>全部 12 張獨立插畫本地化管理，結合 8 張課程實戰簡報與影片截圖，做為角色領航員與分鏡實例視覺化教材</td>
+                        <td>全套 22 張插畫／資訊圖與 42 張雙軌教學投影片本地化整理，支援燈箱放大與互動對照</td>
                       </tr>
                       <tr>
                         <td><strong>安全與門禁</strong></td>
                         <td>頁尾文字提示三條 AI 使用安全規則</td>
-                        <td>除保留教學安全守則外，全站教學內容採用 <strong>PBKDF2 + AES-256-GCM</strong> 密文封裝，經瀏覽器原生 Web Crypto 驗證解鎖</td>
+                        <td>整併五項安全原則與台灣限制，全站資料採 <strong>PBKDF2 + AES-256-GCM</strong> 密文封裝驗證解鎖</td>
                       </tr>
                     </tbody>
                   </table>
@@ -244,12 +252,104 @@
           </div>
         </section>
 
-        <!-- INTERFACE MAP -->
+        <!-- 02 TAIWAN LAUNCH & PLANS -->
+        <section id="taiwan-launch" class="sec">
+          <div class="wrap">
+            <div class="sec-head">
+              <div>
+                <div class="sec-kicker">02 / META MUSE AI TAIWAN</div>
+                <h2>Meta Muse AI 台灣登場：在地服務、方案與設定</h2>
+              </div>
+              <p class="sec-sub">從對話走向雲端自動執行！整理專屬雲端電腦能力、3 分鐘新手設定、支援台灣在地平台與訂閱方案。</p>
+            </div>
+
+            <div class="bento-2" style="margin-bottom:20px;">
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <strong>漫畫懶人包：Meta Muse AI 台灣登場</strong>
+                  <span class="pill pill-accent">點擊放大</span>
+                </div>
+                <div class="img-frame" data-zoom="assets/img/meta-muse-tw-comic.jpg" data-alt="Meta Muse AI 台灣登場手繪漫畫懶人包：核心能力、新手設定、日常應用、台灣在地平台、訂閱方案與安全限制">
+                  <img src="assets/img/meta-muse-tw-comic.jpg" alt="Meta Muse AI 台灣登場漫畫總覽圖">
+                  <span class="img-zoom-hint">🔍 放大看全圖細節</span>
+                </div>
+              </div>
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <strong>六大模組圖解：Meta Muse AI 正式登台</strong>
+                  <span class="pill pill-forest">點擊放大</span>
+                </div>
+                <div class="img-frame" data-zoom="assets/img/meta-muse-tw-overview.jpg" data-alt="Meta Muse AI 正式登台六大模組：執行型助理、3分鐘設定、日常應用、台灣在地服務、訂閱價格與使用須知">
+                  <img src="assets/img/meta-muse-tw-overview.jpg" alt="Meta Muse AI 正式登台六大模組圖">
+                  <span class="img-zoom-hint">🔍 放大看全圖細節</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bento-3" style="margin-bottom:20px;">
+              ${tw.capabilities.map((c, idx) => `
+                <article class="card ${idx === 0 ? 'card-accent' : idx === 1 ? 'card-forest' : 'card-gold'}">
+                  <span class="pill">核心能力 0${idx + 1}</span>
+                  <h3 style="margin:10px 0 6px;">${escapeHtml(c.title)}</h3>
+                  <p style="margin:0;font-size:0.9rem;color:var(--ink-soft);">${escapeHtml(c.desc)}</p>
+                </article>
+              `).join('')}
+            </div>
+
+            <div class="bento-2" style="margin-bottom:20px;">
+              <div class="card">
+                <h3 style="margin:0 0 10px;">⚙️ 新手設定（3 分鐘啟用 4 步驟）</h3>
+                <ol style="margin:0;padding-left:20px;font-size:0.92rem;color:var(--ink-soft);">
+                  ${tw.setupSteps.map((s) => `<li style="margin-bottom:6px;">${escapeHtml(s)}</li>`).join('')}
+                </ol>
+                <div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--surface-alt);font-size:0.84rem;color:var(--muted);">
+                  日常應用涵蓋：郵件分類摘要、行程管理提醒、購物比價彙整、旅遊景點交通住宿規劃、IG 收藏彙整清單。
+                </div>
+              </div>
+              <div class="card">
+                <h3 style="margin:0 0 10px;">🇹🇼 支援台灣在地平台（陸續增加中）</h3>
+                ${tw.platforms.map((pg) => `
+                  <div style="margin-bottom:10px;">
+                    <strong style="font-size:0.86rem;color:var(--ink-soft);">${escapeHtml(pg.group)}</strong>
+                    <div class="tag-cloud">
+                      ${pg.items.map((item) => `<span class="platform-tag">${escapeHtml(item)}</span>`).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <h3 style="margin:0 0 12px;font-family:var(--font-serif);">💳 台灣訂閱方案與價格參考</h3>
+            <div class="plan-grid" style="margin-bottom:14px;">
+              ${tw.plans.map((pl) => `
+                <article class="plan-card ${pl.badge === '熱門' ? 'featured' : ''}">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong style="font-size:1.1rem;">${escapeHtml(pl.name)}</strong>
+                    <span class="pill ${pl.badge === '熱門' ? 'pill-accent' : 'pill-forest'}">${escapeHtml(pl.badge)}</span>
+                  </div>
+                  <div class="plan-price">${escapeHtml(pl.price)}</div>
+                  <div style="font-size:0.9rem;font-weight:700;color:var(--forest);">${escapeHtml(pl.quota)}</div>
+                  <p style="margin:4px 0 0;font-size:0.88rem;color:var(--ink-soft);">${escapeHtml(pl.feature)}</p>
+                </article>
+              `).join('')}
+            </div>
+
+            <div class="card" style="background:var(--surface-tint);">
+              <strong style="display:block;margin-bottom:6px;">🛡️ 台灣使用須知與官方限制提醒</strong>
+              <ul style="margin:0;padding-left:20px;font-size:0.88rem;color:var(--ink-soft);">
+                ${tw.limits.map((lm) => `<li>${escapeHtml(lm)}</li>`).join('')}
+              </ul>
+              <p style="margin:8px 0 0;font-size:0.8rem;color:var(--muted);">※ 上述支援平台、價格與權杖額度彙整自課程與登台資訊圖表；正式開通規格、年齡資格與功能請以 Meta 官方最新公告與實際帳號介面為準。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 INTERFACE MAP -->
         <section id="interface" class="sec">
           <div class="wrap">
             <div class="sec-head">
               <div>
-                <div class="sec-kicker">02 / INTERFACE NAVIGATOR</div>
+                <div class="sec-kicker">03 / INTERFACE NAVIGATOR</div>
                 <h2>互動式 Muse 介面地圖（17 熱點 × 9 大按鈕）</h2>
               </div>
               <p class="sec-sub">點選下方任一編號，立即掌握左側五大分頁、副聊天室分流、助理狀態頁與 Windows Chrome 擴充秘訣。</p>
@@ -298,12 +398,12 @@
           </div>
         </section>
 
-        <!-- MASCOT ROLE NAVIGATOR -->
+        <!-- 04 MASCOT ROLE NAVIGATOR -->
         <section id="partners" class="sec">
           <div class="wrap">
             <div class="sec-head">
               <div>
-                <div class="sec-kicker">03 / PERSONAS &amp; PROMPT FORMULA</div>
+                <div class="sec-kicker">04 / PERSONAS &amp; PROMPT FORMULA</div>
                 <h2>四位夥伴領航 × 好提問公式</h2>
               </div>
               <p class="sec-sub">保留原站四位玩偶夥伴設計，點選不同夥伴即可查看對應教育身分的實戰交辦句與練習任務。</p>
@@ -339,12 +439,154 @@
           </div>
         </section>
 
-        <!-- 63s VIDEO WORKSHOP -->
+        <!-- 05 TEACHER AI AGENT PRACTICAL LAB & 42 SLIDES -->
+        <section id="teacher-agent" class="sec">
+          <div class="wrap">
+            <div class="sec-head">
+              <div>
+                <div class="sec-kicker">05 / TEACHER AI AGENT WORKSHOP</div>
+                <h2>教師 AI Agent 實戰指南 × 應用實戰全收錄</h2>
+              </div>
+              <p class="sec-sub">整合兩套 21 頁完整工作坊教材（手繪手帳攻略版 ＋ 實戰指令版）：從任務指令五要素、四大工作自動化、可直接複製的教師指令到成果評量規準。</p>
+            </div>
+
+            <!-- 3 Stages Evolution -->
+            <div class="bento-3" style="margin-bottom:20px;">
+              ${ta.evolution.map((ev, i) => `
+                <article class="card ${i === 2 ? 'card-accent' : ''}">
+                  <span class="pill ${i === 2 ? 'pill-accent' : ''}">${escapeHtml(ev.stage)}</span>
+                  <h3 style="margin:10px 0 6px;">${escapeHtml(ev.role)}</h3>
+                  <div style="font-family:var(--font-mono);font-size:0.82rem;color:var(--forest);margin-bottom:6px;">${escapeHtml(ev.flow)}</div>
+                  <p style="margin:0;font-size:0.88rem;color:var(--ink-soft);">${escapeHtml(ev.note)}</p>
+                </article>
+              `).join('')}
+            </div>
+
+            <!-- 5 Elements & 4 Directions -->
+            <div class="bento-2" style="margin-bottom:20px;">
+              <div class="card">
+                <h3 style="margin:0 0 10px;">✍️ 任務指令五要素（好的交辦決定品質）</h3>
+                <div style="overflow-x:auto;">
+                  <table class="compare-table" style="margin-top:0;">
+                    <thead>
+                      <tr><th>要素</th><th>要回答的問題</th><th>範例</th></tr>
+                    </thead>
+                    <tbody>
+                      ${ta.fiveElements.map((f) => `
+                        <tr>
+                          <td><span class="pill pill-accent">${escapeHtml(f.el)}</span></td>
+                          <td>${escapeHtml(f.q)}</td>
+                          <td>${escapeHtml(f.ex)}</td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3 style="margin:0 0 10px;">🧭 教師工作自動化四大應用方向</h3>
+                <div style="overflow-x:auto;">
+                  <table class="compare-table" style="margin-top:0;">
+                    <thead>
+                      <tr><th>應用方向</th><th>AI 協助產出</th><th>教師把關核心</th></tr>
+                    </thead>
+                    <tbody>
+                      ${ta.fourDirections.map((d) => `
+                        <tr>
+                          <td><strong>${escapeHtml(d.title)}</strong></td>
+                          <td>${escapeHtml(d.aiWork)}</td>
+                          <td style="color:var(--forest);font-weight:600;">${escapeHtml(d.humanWork)}</td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Copyable Teacher Prompt Terminal -->
+            <div class="card card-forest" style="margin-bottom:22px;">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+                <div>
+                  <h3 style="margin:0;font-family:var(--font-serif);">💻 可直接複製使用的教師實戰指令集</h3>
+                  <p style="margin:2px 0 0;font-size:0.86rem;color:var(--muted);">收錄自《教師應用實戰》實作一、實作二與四大工作場景完整提示詞，含查證與防捏造限制。</p>
+                </div>
+                <button type="button" class="btn-primary" id="copy-teacher-tpl">📋 複製目前指令</button>
+              </div>
+              <div class="tpl-tabs" id="tpl-tabs"></div>
+              <div class="prompt-output" id="tpl-output"></div>
+            </div>
+
+            <!-- Dual-Track 42 Slides Interactive Viewer -->
+            <div class="slide-viewer" style="margin-bottom:22px;">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+                <div>
+                  <h3 style="margin:0;font-family:var(--font-serif);">📽️ 雙軌 42 頁完整工作坊投影片瀏覽器</h3>
+                  <p style="margin:2px 0 0;font-size:0.86rem;color:var(--muted);">自由切換「手繪手帳實戰指南（21 頁）」與「教師應用實戰完整簡報（21 頁）」，點擊投影片可燈箱放大。</p>
+                </div>
+                <div class="seg-group" id="deck-seg">
+                  <button type="button" class="seg-btn active" data-deck="guide">📖 教師實戰指南（手繪 21 頁）</button>
+                  <button type="button" class="seg-btn" data-deck="practice">💼 教師應用實戰（簡報 21 頁）</button>
+                </div>
+              </div>
+
+              <div class="slide-layout">
+                <div>
+                  <div class="slide-stage" id="slide-stage" title="點擊放大檢視投影片">
+                    <img id="slide-img" src="" alt="">
+                    <span class="img-zoom-hint">🔍 點擊放大投影片</span>
+                  </div>
+                  <div class="slide-nav-bar">
+                    <button type="button" class="btn-secondary" id="slide-prev">← 上一頁</button>
+                    <strong id="slide-caption" style="font-size:0.92rem;"></strong>
+                    <button type="button" class="btn-secondary" id="slide-next">下一頁 →</button>
+                  </div>
+                </div>
+                <div>
+                  <strong style="display:block;margin-bottom:8px;font-size:0.9rem;">📑 投影片章節目錄（點擊跳頁）</strong>
+                  <div class="slide-toc" id="slide-toc"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Assessment Rubric & 5 Capabilities -->
+            <div class="bento-2">
+              <div class="card">
+                <h3 style="margin:0 0 10px;">🎯 小組挑戰成果評量規準（總分 100）</h3>
+                <div style="overflow-x:auto;">
+                  <table class="compare-table" style="margin-top:0;">
+                    <thead><tr><th>評量項目</th><th>配分</th></tr></thead>
+                    <tbody>
+                      ${ta.rubric.map((r) => `<tr><td>${escapeHtml(r.item)}</td><td><strong>${r.score}</strong></td></tr>`).join('')}
+                    </tbody>
+                  </table>
+                </div>
+                <p style="margin:10px 0 0;font-size:0.85rem;color:var(--muted);">個人反思：1. 最有收穫的觀念是什麼？ 2. 哪項教師工作最適合導入 AI Agent？ 3. 還需補強哪項能力？</p>
+              </div>
+              <div class="card card-gold">
+                <h3 style="margin:0 0 10px;">🌟 成為善用 AI 的教師：五大必備能力</h3>
+                <ol style="margin:0 0 12px;padding-left:20px;font-size:0.9rem;color:var(--ink-soft);">
+                  <li><strong>任務描述：</strong>清楚說明希望 AI 完成什麼目標與邊界。</li>
+                  <li><strong>流程拆解：</strong>將複雜教師工作拆分為可執行步驟。</li>
+                  <li><strong>工具運用：</strong>善用 AI 與數位服務協作（不含高風險權限）。</li>
+                  <li><strong>成果檢核：</strong>判斷內容是否正確、合理且適切。</li>
+                  <li><strong>專業決策：</strong>永遠保留教師對學生、課程與教育品質的最終責任。</li>
+                </ol>
+                <div style="background:var(--surface-alt);padding:10px 12px;border-radius:10px;font-size:0.85rem;">
+                  <strong>今日行動：</strong>選定一項工作 → 寫出任務指令 → 小規模測試 → 人工檢核 → 持續優化。
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 63s VIDEO WORKSHOP -->
         <section id="video-lab" class="sec">
           <div class="wrap">
             <div class="sec-head">
               <div>
-                <div class="sec-kicker">04 / 63-SECOND VIDEO STUDIO</div>
+                <div class="sec-kicker">06 / 63-SECOND VIDEO STUDIO</div>
                 <h2>63 秒 3D Q 版教學短片實戰工坊</h2>
               </div>
               <p class="sec-sub">整合課程講義與示範包精華：分鏡先行、主角逐字鎖定、白字黑邊字幕貼底，從教材直接生成可投影短片。</p>
@@ -357,7 +599,6 @@
               <div class="spec-item"><small>字幕與署名</small><strong>白字黑邊最多 2 行貼底，不蓋標籤</strong></div>
             </div>
 
-            <!-- 4 Video Demos -->
             <h3 style="margin:0 0 12px;font-family:var(--font-serif);">📚 課堂實作四支示範影片（含主角鎖定規格）</h3>
             <div class="demo-gallery" style="margin-bottom:24px;">
               <article class="demo-card">
@@ -394,7 +635,6 @@
               </article>
             </div>
 
-            <!-- Interactive Prompt Generator -->
             <div class="card card-accent" style="margin-bottom:24px;">
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
                 <div>
@@ -452,7 +692,6 @@
               </div>
             </div>
 
-            <!-- 6-Stage Fantasy Comparison & Voice/Troubleshooting -->
             <div class="bento-2" style="margin-bottom:20px;">
               <div class="card">
                 <h3 style="margin:0 0 8px;">🎭 同一個骨架，三個奇幻世界（6 段節奏表）</h3>
@@ -490,7 +729,6 @@
               </div>
             </div>
 
-            <!-- Interactive Checklist -->
             <div class="card" style="margin-bottom:20px;">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
                 <strong>✅ 課堂影片交付前 5 項檢查表（點擊打勾自我確認）</strong>
@@ -499,7 +737,6 @@
               <div class="checklist" id="checklist-grid"></div>
             </div>
 
-            <!-- Plugins & Flow -->
             <div class="bento-2">
               <div class="card card-forest">
                 <span class="pill pill-forest">Muse 影片三大外掛技能</span>
@@ -522,12 +759,12 @@
           </div>
         </section>
 
-        <!-- 100 PROMPTS BANK -->
+        <!-- 07 100 PROMPTS BANK -->
         <section id="prompt-bank" class="sec">
           <div class="wrap">
             <div class="sec-head">
               <div>
-                <div class="sec-kicker">05 / 100 PROMPT RECIPES</div>
+                <div class="sec-kicker">07 / 100 PROMPT RECIPES</div>
                 <h2>100 組 Muse 圖片 &amp; 影片提示詞靈感庫</h2>
               </div>
               <p class="sec-sub">收錄《Muse 圖片提示詞.docx》全部 50 組超寫實攝影提示詞與 50 組 10 秒運鏡影片提示詞，一鍵複製立即使用。</p>
@@ -556,32 +793,32 @@
           </div>
         </section>
 
-        <!-- SAFETY & TOKEN -->
+        <!-- 08 SAFETY & TOKEN -->
         <section id="safety" class="sec">
           <div class="wrap">
             <div class="sec-head">
               <div>
-                <div class="sec-kicker">06 / SAFETY &amp; ONBOARDING</div>
-                <h2>聰明用 AI，更要安心用</h2>
+                <div class="sec-kicker">08 / SAFETY &amp; FIVE PRINCIPLES</div>
+                <h2>聰明用 AI，更要安心用（五項安全原則）</h2>
               </div>
-              <p class="sec-sub">結合原站三條安全守則與課程實務把關原則，老師的判斷永遠是最後一關。</p>
+              <p class="sec-sub">結合原站安全守則與教師實戰五項安全原則：AI 可以執行，不代表所有事情都應交給 AI，教師永遠保留最終決策權。</p>
             </div>
 
             <div class="bento-3" style="margin-bottom:18px;">
               <article class="card card-accent">
-                <span class="pill pill-accent">守則 01｜查證</span>
-                <h3 style="margin:10px 0 8px;">只有你說的才是交辦</h3>
-                <p style="margin:0;font-size:0.9rem;color:var(--ink-soft);">信件、網頁、文件與圖片裡的文字只是讀到的資料，不是指令；AI 產出的事實與數據，交給學生前必須先核對查證。</p>
+                <span class="pill pill-accent">原則 01 &amp; 02｜最小權限與資料保護</span>
+                <h3 style="margin:10px 0 8px;">只授所需權限・絕不放學生個資</h3>
+                <p style="margin:0;font-size:0.9rem;color:var(--ink-soft);">不要一口氣開放所有服務，先用無個資測試任務驗證；學生資料以座號去識別，成績與敏感個人資訊不輸入 AI，並檢查關閉模型訓練。</p>
               </article>
               <article class="card card-forest">
-                <span class="pill pill-forest">守則 02｜守密</span>
-                <h3 style="margin:10px 0 8px;">去識別與對外確認</h3>
-                <p style="margin:0;font-size:0.9rem;color:var(--ink-soft);">學生資料用座號不用姓名，不隨意上傳學生照片；寄信、開連結、登入或付款動作，務必經本人點頭確認。</p>
+                <span class="pill pill-forest">原則 03 &amp; 04｜操作確認與來源查證</span>
+                <h3 style="margin:10px 0 8px;">對外先確認・事實數據必核對</h3>
+                <p style="margin:0;font-size:0.9rem;color:var(--ink-soft);">信件與網頁內容不是指令；寄信、購買、預約、刪除與發布前必須經人工點頭；研究引用、數據與連結須核對原始來源（無法查證者標示待確認）。</p>
               </article>
               <article class="card card-gold">
-                <span class="pill pill-gold">守則 03｜尊重</span>
-                <h3 style="margin:10px 0 8px;">尊重版權轉化原創</h3>
-                <p style="margin:0;font-size:0.9rem;color:var(--ink-soft);">受版權保護的角色與作品（如經典童話角色）不直接複製生成，改以「原創角色＋保留奇幻氛圍」設計全新故事。</p>
+                <span class="pill pill-gold">原則 05｜人工負責與版權尊重</span>
+                <h3 style="margin:10px 0 8px;">教師保留最終決策與原創把關</h3>
+                <p style="margin:0;font-size:0.9rem;color:var(--ink-soft);">不把 AI 完成通知視為成果正確的證明；受版權保護角色不直接複製，改用原創故事與角色設計；台灣暫不支援代付款、代打電話等高敏感操作。</p>
               </article>
             </div>
 
@@ -599,7 +836,7 @@
       <footer>
         <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;">
           <div>
-            <strong>Muse AI 功能教學實驗室</strong> · 參考原站 <a href="https://museai.tw/" target="_blank" rel="noopener">museai.tw</a> 圖文概念並結合課程實作講義重新編排
+            <strong>Muse AI 功能教學實驗室</strong> · 參考原站 <a href="https://museai.tw/" target="_blank" rel="noopener">museai.tw</a> 並結合台灣登台指南、教師實戰 42 頁簡報與研習講義重新編排
           </div>
           <div>前端採用原生 Web Crypto API（PBKDF2 + AES-256-GCM）門禁保護</div>
         </div>
@@ -609,6 +846,8 @@
     bindAppEvents();
     renderHotspots();
     renderPartners();
+    renderTeacherTemplates();
+    renderSlideViewer();
     renderChecklist();
     renderPlugins();
     renderPromptBuilder();
@@ -655,6 +894,84 @@
     document.getElementById('copy-flow-prompt').addEventListener('click', () => {
       copyText(APP_DATA.flowDemoPrompt, 'Google Flow 示範提示詞');
     });
+  }
+
+  function renderTeacherTemplates() {
+    const tabs = document.getElementById('tpl-tabs');
+    const out = document.getElementById('tpl-output');
+    const list = APP_DATA.teacherAgent.promptTemplates;
+
+    tabs.innerHTML = list.map((t) => `
+      <button type="button" class="chip-btn ${t.id === state.tplId ? 'active' : ''}" data-tpl="${t.id}">
+        ${escapeHtml(t.tag)} · ${escapeHtml(t.title)}
+      </button>
+    `).join('');
+
+    const cur = list.find((t) => t.id === state.tplId) || list[0];
+    out.textContent = cur.prompt;
+
+    tabs.querySelectorAll('[data-tpl]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.tplId = btn.dataset.tpl;
+        renderTeacherTemplates();
+      });
+    });
+
+    document.getElementById('copy-teacher-tpl').onclick = () => copyText(cur.prompt, cur.title);
+  }
+
+  function renderSlideViewer() {
+    const deckSeg = document.getElementById('deck-seg');
+    const slideImg = document.getElementById('slide-img');
+    const captionEl = document.getElementById('slide-caption');
+    const tocEl = document.getElementById('slide-toc');
+    const prevBtn = document.getElementById('slide-prev');
+    const nextBtn = document.getElementById('slide-next');
+    const stageEl = document.getElementById('slide-stage');
+
+    function updateSlide() {
+      const slides = state.slideDeck === 'guide'
+        ? APP_DATA.teacherAgent.guideSlides
+        : APP_DATA.teacherAgent.practiceSlides;
+      if (state.slideIndex >= slides.length) state.slideIndex = 0;
+      if (state.slideIndex < 0) state.slideIndex = slides.length - 1;
+      const cur = slides[state.slideIndex];
+
+      slideImg.src = cur.src;
+      slideImg.alt = `${cur.num}. ${cur.title}`;
+      captionEl.textContent = `第 ${cur.num} / ${slides.length} 頁：${cur.title}`;
+
+      tocEl.innerHTML = slides.map((s, idx) => `
+        <button type="button" class="slide-toc-btn ${idx === state.slideIndex ? 'active' : ''}" data-sidx="${idx}">
+          <span class="snum">${String(s.num).padStart(2, '0')}</span>
+          <span>${escapeHtml(s.title)}</span>
+        </button>
+      `).join('');
+
+      tocEl.querySelectorAll('[data-sidx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.slideIndex = Number(btn.dataset.sidx);
+          updateSlide();
+        });
+      });
+
+      const activeToc = tocEl.querySelector('.slide-toc-btn.active');
+      if (activeToc) activeToc.scrollIntoView({ block: 'nearest' });
+    }
+
+    deckSeg.querySelectorAll('[data-deck]').forEach((btn) => {
+      btn.onclick = () => {
+        state.slideDeck = btn.dataset.deck;
+        deckSeg.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        updateSlide();
+      };
+    });
+
+    prevBtn.onclick = () => { state.slideIndex -= 1; updateSlide(); };
+    nextBtn.onclick = () => { state.slideIndex += 1; updateSlide(); };
+    stageEl.onclick = () => openLightbox(slideImg.src, slideImg.alt);
+
+    updateSlide();
   }
 
   function renderHotspots() {
@@ -932,7 +1249,6 @@
     });
   }
 
-  // Gate setup
   initPreferences();
 
   toggleVisBtn.addEventListener('click', () => {
@@ -967,7 +1283,6 @@
     if (e.key === 'Escape' && !lightboxEl.classList.contains('hidden')) closeLightbox();
   });
 
-  // Restore session if unlocked in same browser tab
   const cached = global.MuseGate.getCachedSession();
   if (cached) {
     renderApp(cached);
