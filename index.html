@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light" data-font="md">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Muse AI 功能教學實驗室：整合介面地圖、63秒短片工坊與 100 組圖片影片提示詞靈感庫。">
+  <title>Muse AI 功能教學實驗室｜互動操作與短片製作工作台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- 內部資源門禁保護畫面 -->
+  <section id="gate-view" class="gate-screen" aria-label="教學資源存取驗證">
+    <div class="gate-card">
+      <span class="gate-badge">🔒 內部教學資源門禁保護</span>
+      <img class="gate-mascot" src="assets/img/partner-maomao.webp" alt="學習夥伴毛毛">
+      <h1>Muse AI 教學實驗室</h1>
+      <p class="gate-desc">請輸入存取金鑰以解鎖互動介面圖解、63 秒短片公式生成器與 100 組提示詞靈感庫。</p>
+
+      <form id="gate-form" class="gate-form" autocomplete="off">
+        <div class="gate-input-wrap">
+          <input
+            id="gate-key-input"
+            class="gate-input"
+            type="password"
+            placeholder="請輸入存取金鑰"
+            aria-label="存取金鑰"
+            required
+          >
+          <button type="button" id="toggle-key-vis" class="gate-toggle-vis" aria-label="切換顯示金鑰">顯示</button>
+        </div>
+        <button type="submit" class="btn-primary">驗證並進入工作台</button>
+        <div id="gate-error" class="gate-error" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="gate-footnote">
+        採用瀏覽器原生 Web Crypto API（PBKDF2 + AES-256-GCM）解密驗證，原始碼不保留明文金鑰。
+      </div>
+    </div>
+  </section>
+
+  <!-- 解鎖後動態渲染主工作台 -->
+  <div id="app-view" class="hidden"></div>
+
+  <!-- 圖片放大燈箱 -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+    <button type="button" id="lightbox-close" class="lightbox-close">✕ 關閉</button>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <!-- 複製成功提示 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/payload.js"></script>
+  <script src="assets/js/crypto.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+
+# Original raw workshop source documents (kept locally by default)
+04MuseAI教學講義/
