@@ -18,6 +18,7 @@
     tplId: 'tpl-workshop',
     slideDeck: 'guide',
     slideIndex: 0,
+    appCat: '全部',
     promptType: 'all',
     promptCat: '全部',
     promptRatio: 'all',
@@ -101,6 +102,7 @@
             <a href="#partners">夥伴分眾</a>
             <a href="#teacher-agent">教師實戰</a>
             <a href="#video-lab">63秒短片</a>
+            <a href="#inspiration-apps">應用靈感庫</a>
             <a href="#prompt-bank">100提示詞</a>
             <a href="#safety">安全原則</a>
           </nav>
@@ -759,12 +761,99 @@
           </div>
         </section>
 
-        <!-- 07 100 PROMPTS BANK -->
+        <!-- 07 MUSE INSPIRATION HUB (7 APPS + SUBMIT) -->
+        <section id="inspiration-apps" class="sec">
+          <div class="wrap">
+            <div class="sec-head">
+              <div>
+                <div class="sec-kicker">07 / MUSE INSPIRATION HUB</div>
+                <h2>Muse 應用靈感庫｜7 大實戰應用一鍵重現</h2>
+              </div>
+              <p class="sec-sub">收錄《Muse 應用靈感庫》七大實戰測試通過的應用案例；依規格還原可直接貼給 Muse 重現的實戰提示詞，並附「投稿你的應用」文字生成器。</p>
+            </div>
+
+            <div class="steps-strip">
+              <div class="step-badge-card"><span class="step-num-circle">1</span><div><strong>挑一個喜歡的應用</strong><br><span style="font-size:0.84rem;color:var(--muted);">依分類瀏覽四大場景、亮點與功能</span></div></div>
+              <div class="step-badge-card"><span class="step-num-circle">2</span><div><strong>按「一鍵複製提示詞」</strong><br><span style="font-size:0.84rem;color:var(--muted);">複製依據應用規格編寫的完整指令</span></div></div>
+              <div class="step-badge-card"><span class="step-num-circle">3</span><div><strong>貼給你的 Muse，坐等成品</strong><br><span style="font-size:0.84rem;color:var(--muted);">也可展開檢視並依個人需求微調</span></div></div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+              <div class="chip-filters" id="app-cat-chips"></div>
+              <span id="app-count" class="pill pill-accent">共 7 個應用</span>
+            </div>
+
+            <div class="apps-grid" id="apps-grid" style="margin-bottom:24px;"></div>
+
+            <!-- Submit Your App -->
+            <div id="submit-app-box" class="card card-forest">
+              <div class="submit-grid">
+                <div>
+                  <span class="pill pill-forest">投稿你的應用</span>
+                  <h3 style="margin:10px 0 8px;font-family:var(--font-serif);font-size:1.38rem;">把好用的 Muse 應用分享出來</h3>
+                  <p style="margin:0 0 12px;font-size:0.9rem;color:var(--ink-soft);">把提示詞分享出來，經審核收錄後讓其他 Muse 使用者也能一鍵複製重現。</p>
+                  <ol style="margin:0 0 14px;padding-left:20px;font-size:0.9rem;color:var(--ink-soft);">
+                    <li style="margin-bottom:4px;">填好右側（手機版在下方）的應用欄位</li>
+                    <li style="margin-bottom:4px;">按「複製投稿文字」</li>
+                    <li>貼給你的 Muse，請它將應用提示詞寄到站長信箱審核</li>
+                  </ol>
+                  <div class="app-reminder">
+                    <strong>審核與隱私提醒：</strong>投稿將檢視提示詞是否完整可重現、內容是否適當及截圖隱私檢查；收錄後其他使用者可透過按鈕複製提示詞，<strong>請勿在提示詞中放入個人資料、存取金鑰或敏感憑證</strong>。
+                  </div>
+                </div>
+
+                <form id="submit-app-form" class="gate-form" style="gap:10px;">
+                  <div class="bento-2" style="gap:10px;">
+                    <div class="field-group" style="margin-bottom:0;">
+                      <label for="sub-name">應用名稱 *</label>
+                      <input id="sub-name" class="field-input" type="text" placeholder="例：班級聯絡簿摘要助手" required>
+                    </div>
+                    <div class="field-group" style="margin-bottom:0;">
+                      <label for="sub-cat">分類 *</label>
+                      <select id="sub-cat" class="field-select" required>
+                        <option value="">請選擇分類</option>
+                        <option value="效率工具">效率工具</option>
+                        <option value="生活">生活</option>
+                        <option value="投資理財">投資理財</option>
+                        <option value="溝通翻譯">溝通翻譯</option>
+                        <option value="其他">其他</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field-group" style="margin-bottom:0;">
+                    <label for="sub-oneliner">一句話介紹（選填）</label>
+                    <input id="sub-oneliner" class="field-input" type="text" placeholder="簡單說明這個應用解決什麼問題">
+                  </div>
+                  <div class="field-group" style="margin-bottom:0;">
+                    <label for="sub-prompt">你的應用提示詞 *</label>
+                    <textarea id="sub-prompt" class="field-textarea" style="min-height:92px;" placeholder="貼上你交給 Muse 製作這個應用的完整提示詞..." required></textarea>
+                  </div>
+                  <div class="bento-2" style="gap:10px;">
+                    <div class="field-group" style="margin-bottom:0;">
+                      <label for="sub-nick">投稿者暱稱（選填）</label>
+                      <input id="sub-nick" class="field-input" type="text" placeholder="上架時標示">
+                    </div>
+                    <div class="field-group" style="margin-bottom:0;">
+                      <label for="sub-shot">截圖說明（選填）</label>
+                      <input id="sub-shot" class="field-input" type="text" placeholder="可請 Muse 附在信件附件，沒有也沒關係">
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;">
+                    <button type="submit" class="btn-primary">📋 複製投稿文字</button>
+                    <span id="sub-status" style="font-size:0.84rem;color:var(--forest);font-weight:700;"></span>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 08 100 PROMPTS BANK -->
         <section id="prompt-bank" class="sec">
           <div class="wrap">
             <div class="sec-head">
               <div>
-                <div class="sec-kicker">07 / 100 PROMPT RECIPES</div>
+                <div class="sec-kicker">08 / 100 PROMPT RECIPES</div>
                 <h2>100 組 Muse 圖片 &amp; 影片提示詞靈感庫</h2>
               </div>
               <p class="sec-sub">收錄《Muse 圖片提示詞.docx》全部 50 組超寫實攝影提示詞與 50 組 10 秒運鏡影片提示詞，一鍵複製立即使用。</p>
@@ -793,12 +882,12 @@
           </div>
         </section>
 
-        <!-- 08 SAFETY & TOKEN -->
+        <!-- 09 SAFETY & TOKEN -->
         <section id="safety" class="sec">
           <div class="wrap">
             <div class="sec-head">
               <div>
-                <div class="sec-kicker">08 / SAFETY &amp; FIVE PRINCIPLES</div>
+                <div class="sec-kicker">09 / SAFETY &amp; FIVE PRINCIPLES</div>
                 <h2>聰明用 AI，更要安心用（五項安全原則）</h2>
               </div>
               <p class="sec-sub">結合原站安全守則與教師實戰五項安全原則：AI 可以執行，不代表所有事情都應交給 AI，教師永遠保留最終決策權。</p>
@@ -848,6 +937,7 @@
     renderPartners();
     renderTeacherTemplates();
     renderSlideViewer();
+    renderInspirationApps();
     renderChecklist();
     renderPlugins();
     renderPromptBuilder();
@@ -972,6 +1062,96 @@
     stageEl.onclick = () => openLightbox(slideImg.src, slideImg.alt);
 
     updateSlide();
+  }
+
+  function renderInspirationApps() {
+    const apps = APP_DATA.inspirationApps || [];
+    const cats = ['全部', '效率工具', '生活', '投資理財', '溝通翻譯'];
+    const chipWrap = document.getElementById('app-cat-chips');
+    const grid = document.getElementById('apps-grid');
+    const countEl = document.getElementById('app-count');
+
+    function draw() {
+      chipWrap.innerHTML = cats.map((c) => {
+        const cnt = c === '全部' ? apps.length : apps.filter((a) => a.category === c).length;
+        return `<button type="button" class="chip-btn ${state.appCat === c ? 'active' : ''}" data-app-cat="${c}">${c} (${cnt})</button>`;
+      }).join('');
+
+      chipWrap.querySelectorAll('[data-app-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.appCat = btn.dataset.appCat;
+          draw();
+        });
+      });
+
+      const list = state.appCat === '全部' ? apps : apps.filter((a) => a.category === state.appCat);
+      countEl.textContent = `共 ${list.length} 個應用`;
+
+      grid.innerHTML = list.map((app) => `
+        <article class="app-card ${app.highlight ? 'has-highlight' : ''}">
+          <div class="app-card-head">
+            <div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <span class="pill pill-accent">${escapeHtml(app.category)}</span>
+                ${app.views.map((v) => `<span class="pill">${escapeHtml(v)}</span>`).join('')}
+                ${app.highlight ? `<span class="pill pill-gold">${escapeHtml(app.highlight)}</span>` : ''}
+              </div>
+              <h3>${escapeHtml(app.title)}</h3>
+            </div>
+            <button type="button" class="btn-primary" style="padding:8px 14px;font-size:0.86rem;" data-copy-app="${app.id}">📋 一鍵複製提示詞</button>
+          </div>
+          <p style="margin:0;color:var(--ink-soft);font-size:0.93rem;">${escapeHtml(app.summary)}</p>
+          <ul class="app-features">
+            ${app.features.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}
+          </ul>
+          <div class="app-reminder"><strong>💡 提醒：</strong>${escapeHtml(app.reminder)}</div>
+          <details class="app-prompt-details">
+            <summary>展開檢視可重現提示詞（貼給你的 Muse 就能做出同樣的應用）</summary>
+            <div class="prompt-output" style="font-size:0.84rem;padding:12px 14px;">${escapeHtml(app.prompt)}</div>
+          </details>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('[data-copy-app]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = apps.find((x) => x.id === btn.dataset.copyApp);
+          if (item) copyText(item.prompt, `《${item.title}》提示詞`);
+        });
+      });
+    }
+
+    const submitForm = document.getElementById('submit-app-form');
+    const subStatus = document.getElementById('sub-status');
+    submitForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('sub-name').value.trim();
+      const cat = document.getElementById('sub-cat').value.trim();
+      const oneliner = document.getElementById('sub-oneliner').value.trim();
+      const prompt = document.getElementById('sub-prompt').value.trim();
+      const nick = document.getElementById('sub-nick').value.trim();
+      const shot = document.getElementById('sub-shot').value.trim();
+
+      if (!name || !cat || !prompt) {
+        subStatus.textContent = '請填寫必填欄位（應用名稱、分類、應用提示詞）。';
+        return;
+      }
+
+      const formatted = [
+        '【Muse 應用靈感庫投稿】',
+        `請幫我把以下應用投稿寄到 Muse 應用靈感庫站長信箱審核：`,
+        `• 應用名稱：${name}`,
+        `• 分類：${cat}`,
+        `• 一句話介紹：${oneliner || '（未填寫）'}`,
+        `• 投稿者暱稱：${nick || '（匿名）'}`,
+        `• 截圖說明：${shot || '（無／請站長協助截圖）'}`,
+        `• 應用提示詞：\n${prompt}`
+      ].join('\n');
+
+      copyText(formatted, '投稿文字');
+      subStatus.textContent = '✅ 已複製投稿文字，請貼給你的 Muse 協助寄出審核！';
+    });
+
+    draw();
   }
 
   function renderHotspots() {
