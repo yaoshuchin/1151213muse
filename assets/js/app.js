@@ -117,6 +117,19 @@
       </header>
 
       <main id="top">
+        <div class="top-link-banner">
+          <div class="wrap top-link-in">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;">
+              <span class="pill pill-accent">🔗 Muse 應用靈感庫原站</span>
+              <a class="top-link-url" href="https://muse.ai/s/muse-ying-yong-ling-gan-ku-yh6xjxvxtxaxqxexnxg/88oR_eXnnUJP-dJonzOG1lHQ7KQCI4nod5NSxN3ief0" target="_blank" rel="noopener noreferrer">https://muse.ai/s/muse-ying-yong-ling-gan-ku-yh6xjxvxtxaxqxexnxg/88oR_eXnnUJP-dJonzOG1lHQ7KQCI4nod5NSxN3ief0</a>
+            </div>
+            <div style="display:flex;gap:8px;flex-shrink:0;">
+              <a class="btn-primary" style="padding:6px 14px;font-size:0.82rem;" href="https://muse.ai/s/muse-ying-yong-ling-gan-ku-yh6xjxvxtxaxqxexnxg/88oR_eXnnUJP-dJonzOG1lHQ7KQCI4nod5NSxN3ief0" target="_blank" rel="noopener noreferrer">前往開啟 ↗</a>
+              <button type="button" class="copy-btn" id="copy-top-muse-link">📋 複製網址</button>
+            </div>
+          </div>
+        </div>
+
         <!-- HERO -->
         <section class="hero">
           <div class="wrap hero-grid">
@@ -129,7 +142,8 @@
                 結合 <strong>museai.tw</strong> 分眾夥伴精神、<strong>Meta Muse AI 台灣登台服務與方案</strong>，以及 <strong>42 頁教師實戰簡報</strong>、介面 17 熱點圖解、63 秒教學短片生成器與 100 組攝影運鏡提示詞，一站完成學習與實作。
               </p>
               <div class="hero-actions">
-                <a href="#teacher-agent" class="btn-primary">🧑‍🏫 教師實戰指令與 42 頁簡報</a>
+                <a href="https://muse.ai/s/muse-ying-yong-ling-gan-ku-yh6xjxvxtxaxqxexnxg/88oR_eXnnUJP-dJonzOG1lHQ7KQCI4nod5NSxN3ief0" target="_blank" rel="noopener noreferrer" class="btn-primary">🚀 Muse 應用靈感庫原站 ↗</a>
+                <a href="#teacher-agent" class="btn-secondary">🧑‍🏫 教師實戰指令與 42 頁簡報</a>
                 <a href="#video-lab" class="btn-secondary">🎬 63 秒短片生成器</a>
                 <a href="#prompt-bank" class="btn-secondary">✨ 100 組提示詞庫</a>
               </div>
@@ -984,6 +998,13 @@
     document.getElementById('copy-flow-prompt').addEventListener('click', () => {
       copyText(APP_DATA.flowDemoPrompt, 'Google Flow 示範提示詞');
     });
+
+    const copyTopLinkBtn = document.getElementById('copy-top-muse-link');
+    if (copyTopLinkBtn) {
+      copyTopLinkBtn.addEventListener('click', () => {
+        copyText('https://muse.ai/s/muse-ying-yong-ling-gan-ku-yh6xjxvxtxaxqxexnxg/88oR_eXnnUJP-dJonzOG1lHQ7KQCI4nod5NSxN3ief0', 'Muse 應用靈感庫網址');
+      });
+    }
   }
 
   function renderTeacherTemplates() {

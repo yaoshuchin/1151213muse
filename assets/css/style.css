@@ -1278,3 +1278,25 @@ footer {
   align-items: start;
 }
 @media (max-width: 860px) { .submit-grid { grid-template-columns: 1fr; } }
+
+/* ---------------- Top Quick External Link Banner ---------------- */
+.top-link-banner {
+  background: var(--surface-tint);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+.top-link-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.top-link-url {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-deep);
+  text-decoration: underline;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
